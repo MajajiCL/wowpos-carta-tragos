@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAULLA V2 • Catálogo Actualizado WOWPOS (38 Productos)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #e8217c; --pink-glow: rgba(232, 33, 124, 0.45);
+            --bg: #090a10; --card: rgba(255,255,255,0.05);
+            --border: rgba(255,255,255,0.1); --text: #fff; --muted: #a0a5b8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background: var(--bg); color: var(--text); padding-bottom: 60px; }
+        header { position: sticky; top: 0; z-index: 100; background: rgba(9,10,16,0.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding: 16px 24px; }
+        .header-content { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+        .brand h1 { font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 900; }
+        .brand h1 span { color: var(--pink); }
+        .brand p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+        .search-input { background: rgba(255,255,255,0.08); border: 1px solid var(--border); padding: 10px 18px; border-radius: 999px; color: #fff; width: 320px; font-size: 14px; outline: none; }
+        .search-input:focus { border-color: var(--pink); box-shadow: 0 0 15px var(--pink-glow); }
+        .tabs { max-width: 1400px; margin: 18px auto 0; padding: 0 24px; display: flex; gap: 8px; overflow-x: auto; }
+        .tab-btn { background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--muted); padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .tab-btn:hover, .tab-btn.active { background: var(--pink); color: #fff; border-color: var(--pink); }
+        .container { max-width: 1400px; margin: 20px auto; padding: 0 24px; }
+        .sec-title { font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 800; margin: 28px 0 14px; display: flex; align-items: center; gap: 8px; }
+        .sec-title span { color: var(--pink); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 16px; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+        .card:hover { border-color: rgba(232,33,124,0.5); transform: translateY(-2px); transition: 0.2s; }
+        .card-img-box { width: 100%; height: 190px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .card-img-box img { max-width: 94%; max-height: 94%; object-fit: contain; }
+        .card-body { padding: 14px; display: flex; flex-direction: column; flex-grow: 1; }
+        .card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+        .card-cat { font-size: 11px; font-weight: 700; color: var(--pink); text-transform: uppercase; }
+        .badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
+        .badge.new { background: rgba(16,185,129,0.2); color: #34d399; }
+        .badge.upd { background: rgba(245,158,11,0.2); color: #fbbf24; }
+        .card-name { font-size: 15px; font-weight: 700; margin: 6px 0 3px; line-height: 1.3; }
+        .card-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-grow: 1; }
+        .meta-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+        .card-price { font-size: 20px; font-weight: 800; font-family: 'Montserrat', sans-serif; }
+        .card-stock { font-size: 12px; color: #93c5fd; font-weight: 600; }
+        .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .btn-act { background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: #fff; padding: 7px 4px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .btn-act:hover { background: rgba(255,255,255,0.2); }
+        .btn-act.price-btn { background: rgba(232,33,124,0.16); border-color: rgba(232,33,124,0.35); color: #ff65a3; }
+        .btn-act.price-btn:hover { background: var(--pink); color: #fff; }
+        .btn-act.stock-btn { grid-column: span 2; background: rgba(59,130,246,0.14); border-color: rgba(59,130,246,0.3); color: #93c5fd; }
+        .btn-act.stock-btn:hover { background: #3b82f6; color: #fff; }
+        #toast { position: fixed; bottom: 24px; right: 24px; background: #10b981; color: #fff; padding: 12px 22px; border-radius: 8px; font-weight: 700; font-size: 14px; display: none; z-index: 1000; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="brand">
+                <h1>MAULLA <span>V2</span> • CARTA MODIFICADA</h1>
+                <p>38 Productos exactos • 7 Categorías • Precios y Stock sin puntos para copiar directo a WOWPOS</p>
+            </div>
+            <input type="text" id="search" class="search-input" placeholder="Buscar producto, categoría o NUEVO..." oninput="filter()">
+        </div>
+    </header>
+
+    <div class="tabs" id="tabsBox">
+        <button class="tab-btn active" onclick="setCat('ALL')">Todos (38)</button>
+        <button class="tab-btn" onclick="setCat('ONLY_NEW')">Solo NUEVOS (18)</button>
+    </div>
+
+    <div class="container" id="cardsBox"></div>
+    <div id="toast">Copiado</div>
+
+    <script>
+        const items = [{"num": "01", "categoria": "SIN ALCOHOL", "subcarpeta": "01_SIN_ALCOHOL", "nombre": "Agua mineral Vital sin gas", "nombre_excel": "Agua mineral Vital sin gas", "descripcion": "Botella 500ml", "precio": 4000, "stock": 25000, "accion": "ACTUALIZAR (foto+precio)", "foto": "01_SIN_ALCOHOL/01_Agua_Mineral_Vital_Sin_Gas_4000.jpg"}, {"num": "02", "categoria": "SIN ALCOHOL", "subcarpeta": "01_SIN_ALCOHOL", "nombre": "Bebidas Variedades", "nombre_excel": "Bebidas Variedades", "descripcion": "Lata", "precio": 4000, "stock": 25000, "accion": "ACTUALIZAR (precio+nombre)", "foto": "01_SIN_ALCOHOL/02_Bebidas_Variedades_4000.jpg"}, {"num": "03", "categoria": "SIN ALCOHOL", "subcarpeta": "01_SIN_ALCOHOL", "nombre": "Gatorade", "nombre_excel": "Gatorade", "descripcion": "Botella 500ml", "precio": 5000, "stock": 25000, "accion": "ACTUALIZAR (precio)", "foto": "01_SIN_ALCOHOL/03_Gatorade_5000.jpg"}, {"num": "01", "categoria": "ENERGETICA", "subcarpeta": "02_ENERGETICA", "nombre": "Red Bull", "nombre_excel": "Red Bull", "descripcion": "Lata", "precio": 4000, "stock": 25000, "accion": "ACTUALIZAR (precio+cat)", "foto": "02_ENERGETICA/01_Red_Bull_4000.jpg"}, {"num": "01", "categoria": "CERVEZA", "subcarpeta": "03_CERVEZA", "nombre": "Cerveza Lager", "nombre_excel": "Cerveza Lager", "descripcion": "Botella 330ml", "precio": 4000, "stock": 25000, "accion": "ACTUALIZAR (foto+precio+nombre)", "foto": "03_CERVEZA/01_Cerveza_Lager_330ml_4000.jpg"}, {"num": "01", "categoria": "TRAGOS", "subcarpeta": "04_TRAGOS", "nombre": "Ramazzotti", "nombre_excel": "Ramazzotti", "descripcion": "Tragos", "precio": 9000, "stock": 25000, "accion": "NUEVO", "foto": "04_TRAGOS/01_Ramazzotti_9000.jpg"}, {"num": "02", "categoria": "TRAGOS", "subcarpeta": "04_TRAGOS", "nombre": "Tropical Gin", "nombre_excel": "Tropical Gin", "descripcion": "Tragos", "precio": 10000, "stock": 25000, "accion": "ACTUALIZAR (precio)", "foto": "04_TRAGOS/02_Tropical_Gin_10000.jpg"}, {"num": "03", "categoria": "TRAGOS", "subcarpeta": "04_TRAGOS", "nombre": "Gin Tonic Gordon's + bebida", "nombre_excel": "Gin Tonic Gordon +  bebida", "descripcion": "Tragos", "precio": 8000, "stock": 25000, "accion": "ACTUALIZAR (foto+precio+nombre)", "foto": "04_TRAGOS/03_Gin_Tonic_Gordons_8000.jpg"}, {"num": "04", "categoria": "TRAGOS", "subcarpeta": "04_TRAGOS", "nombre": "Piscola Alto del Carmen 35°", "nombre_excel": "Piscola Alto del carmen 35", "descripcion": "Tragos", "precio": 7000, "stock": 25000, "accion": "ACTUALIZAR (foto+precio+nombre)", "foto": "04_TRAGOS/04_Piscola_Alto_del_Carmen_35_7000.jpg"}, {"num": "05", "categoria": "TRAGOS", "subcarpeta": "04_TRAGOS", "nombre": "Pisco + Redbull", "nombre_excel": "Pisco + Redbull", "descripcion": "Tragos", "precio": 10000, "stock": 25000, "accion": "ACTUALIZAR (precio)", "foto": "04_TRAGOS/05_Pisco_Redbull_10000.jpg"}, {"num": "06", "categoria": "TRAGOS", "subcarpeta": "04_TRAGOS", "nombre": "Whisky JW Red Label", "nombre_excel": "Whisky JW Red Label", "descripcion": "Tragos", "precio": 10000, "stock": 25000, "accion": "ACTUALIZAR (precio+nombre)", "foto": "04_TRAGOS/06_Whisky_JW_Red_Label_10000.jpg"}, {"num": "07", "categoria": "TRAGOS", "subcarpeta": "04_TRAGOS", "nombre": "Whiscola Jack Daniels Variedades", "nombre_excel": "Whiscola Jack Daniels Variedades", "descripcion": "Tragos", "precio": 10000, "stock": 25000, "accion": "ACTUALIZAR (precio+nombre)", "foto": "04_TRAGOS/07_Whiscola_Jack_Daniels_Variedades_10000.jpg"}, {"num": "08", "categoria": "TRAGOS", "subcarpeta": "04_TRAGOS", "nombre": "Whiscola con Red Bull", "nombre_excel": "Whiscola con redbull", "descripcion": "Tragos", "precio": 12000, "stock": 25000, "accion": "NUEVO (reemplaza 2 Whisky+Redbull)", "foto": "04_TRAGOS/08_Whiscola_con_Redbull_12000.jpg"}, {"num": "09", "categoria": "TRAGOS", "subcarpeta": "04_TRAGOS", "nombre": "Vodka", "nombre_excel": "Vodka", "descripcion": "Tragos", "precio": 7000, "stock": 2000, "accion": "ACTUALIZAR (precio+stock)", "foto": "04_TRAGOS/09_Vodka_7000.jpg"}, {"num": "01", "categoria": "SHOTS", "subcarpeta": "05_SHOTS", "nombre": "Shot Doña Camila", "nombre_excel": "Shot Doña Camila", "descripcion": "Shots", "precio": 5000, "stock": 25000, "accion": "NUEVO (reemplaza Shots Tequila)", "foto": "05_SHOTS/01_Shot_Dona_Camila_5000.jpg"}, {"num": "02", "categoria": "SHOTS", "subcarpeta": "05_SHOTS", "nombre": "Shot Don Julio Blanco", "nombre_excel": "Shot Don Julio Blanco", "descripcion": "Shots", "precio": 10000, "stock": 25000, "accion": "NUEVO (reemplaza Shots Tequila 3x)", "foto": "05_SHOTS/02_Shot_Don_Julio_Blanco_10000.jpg"}, {"num": "01", "categoria": "BOTELLAS", "subcarpeta": "06_BOTELLAS", "nombre": "Undurraga Brut", "nombre_excel": "Undurraga Brut", "descripcion": "750ML", "precio": 35000, "stock": 25000, "accion": "NUEVO", "foto": "06_BOTELLAS/01_Undurraga_Brut_35000.jpg"}, {"num": "02", "categoria": "BOTELLAS", "subcarpeta": "06_BOTELLAS", "nombre": "Don Julio Blanco", "nombre_excel": "Don Julio Blanco", "descripcion": "750ml", "precio": 130000, "stock": 25000, "accion": "NUEVO", "foto": "06_BOTELLAS/02_Don_Julio_Blanco_130000.jpg"}, {"num": "03", "categoria": "BOTELLAS", "subcarpeta": "06_BOTELLAS", "nombre": "Don Julio 1942", "nombre_excel": "Don Julio 1942", "descripcion": "750ml", "precio": 500000, "stock": 25000, "accion": "NUEVO", "foto": "06_BOTELLAS/03_Don_Julio_1942_500000.jpg"}, {"num": "04", "categoria": "BOTELLAS", "subcarpeta": "06_BOTELLAS", "nombre": "Gin Boolton + 4 bebidas", "nombre_excel": "Gin Bolton  + 4 bebidas", "descripcion": "Promos", "precio": 80000, "stock": 60, "accion": "NUEVO", "foto": "06_BOTELLAS/04_Gin_Boolton_4_Bebidas_80000.jpg"}, {"num": "05", "categoria": "BOTELLAS", "subcarpeta": "06_BOTELLAS", "nombre": "Pisco Mistral Apple 35° + 4 bebidas", "nombre_excel": "Pisco Mistral Apple  35 + 4 bebidas", "descripcion": "Promos", "precio": 80000, "stock": 60, "accion": "ACTUALIZAR (precio+stock+nombre)", "foto": "06_BOTELLAS/05_Pisco_Mistral_Apple_35_4_Bebidas_80000.jpg"}, {"num": "06", "categoria": "BOTELLAS", "subcarpeta": "06_BOTELLAS", "nombre": "Pisco Alto 35° + 4 bebidas", "nombre_excel": "Pisco Alto  35 + 4 bebidas", "descripcion": "Promos", "precio": 75000, "stock": 60, "accion": "NUEVO", "foto": "06_BOTELLAS/06_Pisco_Alto_35_4_Bebidas_75000.jpg"}, {"num": "07", "categoria": "BOTELLAS", "subcarpeta": "06_BOTELLAS", "nombre": "Whisky JW Black Label + 4 bebidas", "nombre_excel": "Whisky JW Black Label + 4 bebidas", "descripcion": "Promos", "precio": 110000, "stock": 60, "accion": "ACTUALIZAR (BAJO precio+stock)", "foto": "06_BOTELLAS/07_Whisky_JW_Black_Label_4_Bebidas_110000.jpg"}, {"num": "08", "categoria": "BOTELLAS", "subcarpeta": "06_BOTELLAS", "nombre": "Whisky JW Golden Label + 4 bebidas", "nombre_excel": "Whisky JW Golden Label + 4 bebidas", "descripcion": "Promos", "precio": 180000, "stock": 60, "accion": "ACTUALIZAR (precio+stock)", "foto": "06_BOTELLAS/08_Whisky_JW_Golden_Label_4_Bebidas_180000.jpg"}, {"num": "09", "categoria": "BOTELLAS", "subcarpeta": "06_BOTELLAS", "nombre": "Whisky Chivas 12 + 4 bebidas", "nombre_excel": "Whisky Chivas 12 + 4 bebidas", "descripcion": "Promos", "precio": 140000, "stock": 60, "accion": "ACTUALIZAR (precio+stock)", "foto": "06_BOTELLAS/09_Whisky_Chivas_12_4_Bebidas_140000.jpg"}, {"num": "10", "categoria": "BOTELLAS", "subcarpeta": "06_BOTELLAS", "nombre": "Whisky Chivas 18 + 4 bebidas", "nombre_excel": "Whisky Chivas 18 + 4 bebidas", "descripcion": "Promos", "precio": 200000, "stock": 60, "accion": "ACTUALIZAR (stock+nombre)", "foto": "06_BOTELLAS/10_Whisky_Chivas_18_4_Bebidas_200000.jpg"}, {"num": "11", "categoria": "BOTELLAS", "subcarpeta": "06_BOTELLAS", "nombre": "Whisky JW Blue Label + 4 bebidas", "nombre_excel": "Whisky JW BLUE + 4 bebidas", "descripcion": "Promos", "precio": 500000, "stock": 60, "accion": "NUEVO", "foto": "06_BOTELLAS/11_Whisky_JW_Blue_Label_4_Bebidas_500000.jpg"}, {"num": "12", "categoria": "BOTELLAS", "subcarpeta": "06_BOTELLAS", "nombre": "Whisky Jack Daniels N°7 + 4 bebidas", "nombre_excel": "Whisky Jack Daniels N7 + 4 bebidas", "descripcion": "Promos", "precio": 110000, "stock": 60, "accion": "ACTUALIZAR (precio+stock)", "foto": "06_BOTELLAS/12_Whisky_Jack_Daniels_N7_4_Bebidas_110000.jpg"}, {"num": "13", "categoria": "BOTELLAS", "subcarpeta": "06_BOTELLAS", "nombre": "Whisky Jack Apple + 4 bebidas", "nombre_excel": "Whisky Jack Aple + 4 bebidas", "descripcion": "Promos", "precio": 110000, "stock": 60, "accion": "NUEVO (separado de Sabores)", "foto": "06_BOTELLAS/13_Whisky_Jack_Apple_4_Bebidas_110000.jpg"}, {"num": "14", "categoria": "BOTELLAS", "subcarpeta": "06_BOTELLAS", "nombre": "Whisky Jack Blackberry + 4 bebidas", "nombre_excel": "Whisky Jack Berrys + 4 bebidas", "descripcion": "Promos", "precio": 110000, "stock": 60, "accion": "NUEVO (separado de Sabores)", "foto": "06_BOTELLAS/14_Whisky_Jack_Blackberry_4_Bebidas_110000.jpg"}, {"num": "15", "categoria": "BOTELLAS", "subcarpeta": "06_BOTELLAS", "nombre": "Whisky Jack Honey + 4 bebidas", "nombre_excel": "Whisky Jack Honeys + 4 bebidas", "descripcion": "Promos", "precio": 110000, "stock": 60, "accion": "NUEVO (separado de Sabores)", "foto": "06_BOTELLAS/15_Whisky_Jack_Honey_4_Bebidas_110000.jpg"}, {"num": "16", "categoria": "BOTELLAS", "subcarpeta": "06_BOTELLAS", "nombre": "Whisky Buchanan's 12 años + 4 bebidas", "nombre_excel": "Whisky Buchannans 12 años + 4 bebidas", "descripcion": "Promos", "precio": 110000, "stock": 60, "accion": "ACTUALIZAR (precio+stock)", "foto": "06_BOTELLAS/16_Whisky_Buchanans_12_4_Bebidas_110000.jpg"}, {"num": "17", "categoria": "BOTELLAS", "subcarpeta": "06_BOTELLAS", "nombre": "Whisky Buchanan's Pineapple + 4 bebidas", "nombre_excel": "Whisky Buchannans pineAple + 4 bebidas", "descripcion": "Promos", "precio": 110000, "stock": 60, "accion": "ACTUALIZAR (BAJO precio+stock)", "foto": "06_BOTELLAS/17_Whisky_Buchanans_Pineapple_4_Bebidas_110000.jpg"}, {"num": "01", "categoria": "ENTRADA", "subcarpeta": "07_ENTRADA", "nombre": "Entrada General Por consumo", "nombre_excel": "Entrada General Por consumo", "descripcion": "ENTRADA", "precio": 15000, "stock": 1500, "accion": "NUEVO", "foto": "07_ENTRADA/01_Entrada_General_Por_Consumo_15000.jpg"}, {"num": "02", "categoria": "ENTRADA", "subcarpeta": "07_ENTRADA", "nombre": "Entrada General", "nombre_excel": "Entrada General", "descripcion": "ENTRADA", "precio": 20000, "stock": 1500, "accion": "NUEVO", "foto": "07_ENTRADA/02_Entrada_General_20000.jpg"}, {"num": "03", "categoria": "ENTRADA", "subcarpeta": "07_ENTRADA", "nombre": "Entrada Vip", "nombre_excel": "Entrada Vip", "descripcion": "ENTRADA", "precio": 35000, "stock": 500, "accion": "NUEVO", "foto": "07_ENTRADA/03_Entrada_Vip_35000.jpg"}, {"num": "04", "categoria": "ENTRADA", "subcarpeta": "07_ENTRADA", "nombre": "Entrada Vip mesa", "nombre_excel": "Entrada Vip mesa", "descripcion": "ENTRADA", "precio": 45000, "stock": 500, "accion": "NUEVO", "foto": "07_ENTRADA/04_Entrada_Vip_Mesa_45000.jpg"}, {"num": "05", "categoria": "ENTRADA", "subcarpeta": "07_ENTRADA", "nombre": "Entrada PALCO", "nombre_excel": "Entrada PALCO", "descripcion": "ENTRADA", "precio": 60000, "stock": 500, "accion": "NUEVO", "foto": "07_ENTRADA/05_Entrada_Palco_60000.jpg"}];
+        const categories = ["SIN ALCOHOL", "ENERGETICA", "CERVEZA", "TRAGOS", "SHOTS", "BOTELLAS", "ENTRADA"];
+        let curCat = 'ALL';
+        let q = '';
+
+        const tabsBox = document.getElementById('tabsBox');
+        categories.forEach(c => {
+            const b = document.createElement('button');
+            b.className = 'tab-btn';
+            const cnt = items.filter(x => x.categoria === c).length;
+            b.textContent = `${c} (${cnt})`;
+            b.onclick = () => setCat(c);
+            tabsBox.appendChild(b);
+        });
+
+        function render() {
+            const box = document.getElementById('cardsBox');
+            const filtered = items.filter(i => {
+                const catOk = curCat === 'ALL' || (curCat === 'ONLY_NEW' ? i.accion.startsWith('NUEVO') : i.categoria === curCat);
+                const s = q.toLowerCase();
+                const searchOk = !s || i.nombre.toLowerCase().includes(s) || i.categoria.toLowerCase().includes(s) || i.accion.toLowerCase().includes(s);
+                return catOk && searchOk;
+            });
+
+            const targetCats = (curCat === 'ALL' || curCat === 'ONLY_NEW') ? categories : [curCat];
+            let html = '';
+            targetCats.forEach(c => {
+                const sub = filtered.filter(x => x.categoria === c);
+                if (sub.length > 0) {
+                    html += `<h2 class="sec-title"><span>✦</span> ${c} (${sub.length})</h2><div class="grid">`;
+                    sub.forEach(it => {
+                        const safeName = it.nombre.replace(/'/g, "\\'");
+                        const isNew = it.accion.startsWith('NUEVO');
+                        html += `
+                        <div class="card">
+                            <div class="card-img-box"><img src="${it.foto}" alt="${it.nombre}" loading="lazy"></div>
+                            <div class="card-body">
+                                <div class="card-top">
+                                    <span class="card-cat">${it.categoria} #${it.num}</span>
+                                    <span class="badge ${isNew ? 'new' : 'upd'}">${isNew ? 'NUEVO' : 'EDITAR'}</span>
+                                </div>
+                                <div class="card-name">${it.nombre}</div>
+                                <div class="card-desc">${it.descripcion} • ${it.accion}</div>
+                                <div class="meta-row">
+                                    <span class="card-price">${it.precio}</span>
+                                    <span class="card-stock">Stock: ${it.stock}</span>
+                                </div>
+                                <div class="btn-group">
+                                    <button class="btn-act" onclick="copyText('${safeName}', 'Nombre: ${safeName}')">Copiar Nombre</button>
+                                    <button class="btn-act price-btn" onclick="copyText('${it.precio}', 'Precio: ${it.precio}')">Copiar ${it.precio}</button>
+                                    <button class="btn-act stock-btn" onclick="copyText('${it.stock}', 'Stock: ${it.stock}')">Copiar Stock: ${it.stock}</button>
+                                </div>
+                            </div>
+                        </div>`;
+                    });
+                    html += `</div>`;
+                }
+            });
+            box.innerHTML = html || '<p style="text-align:center; padding:40px; color:#888;">Sin resultados</p>';
+        }
+
+        function setCat(c) {
+            curCat = c;
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                if (c === 'ALL') b.classList.toggle('active', b.textContent.startsWith('Todos'));
+                else if (c === 'ONLY_NEW') b.classList.toggle('active', b.textContent.startsWith('Solo NUEVOS'));
+                else b.classList.toggle('active', b.textContent.startsWith(c + ' '));
+            });
+            render();
+        }
+
+        function filter() { q = document.getElementById('search').value; render(); }
+
+        function copyText(val, msg) {
+            navigator.clipboard.writeText(val).then(() => {
+                const t = document.getElementById('toast');
+                t.textContent = msg;
+                t.style.display = 'block';
+                setTimeout(() => t.style.display = 'none', 1600);
+            });
+        }
+        render();
+    </script>
+</body>
+</html>
