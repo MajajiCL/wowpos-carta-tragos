@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAULLA • Catálogo Oficial WOWPOS (31 Productos JPG)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #e8217c;
+            --pink-glow: rgba(232, 33, 124, 0.45);
+            --bg: #090a10;
+            --card: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #ffffff;
+            --muted: #a0a5b8;
+            --green: #10b981;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background: var(--bg); color: var(--text); padding-bottom: 60px; }
+        header {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(9, 10, 16, 0.94); backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+        }
+        .header-content {
+            max-width: 1400px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+        }
+        .brand h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px; font-weight: 900; letter-spacing: 1px; color: #fff;
+        }
+        .brand h1 span { color: var(--pink); }
+        .brand p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+        .search-input {
+            background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border);
+            padding: 10px 18px; border-radius: 999px; color: #fff;
+            width: 320px; font-size: 14px; outline: none; transition: 0.2s;
+        }
+        .search-input:focus { border-color: var(--pink); box-shadow: 0 0 15px var(--pink-glow); }
+        .tabs {
+            max-width: 1400px; margin: 20px auto 0; padding: 0 24px;
+            display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none;
+        }
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
+            color: var(--muted); padding: 8px 16px; border-radius: 20px;
+            font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: 0.2s;
+        }
+        .tab-btn:hover, .tab-btn.active {
+            background: var(--pink); color: #fff; border-color: var(--pink);
+            box-shadow: 0 4px 15px var(--pink-glow);
+        }
+        .container { max-width: 1400px; margin: 24px auto; padding: 0 24px; }
+        .sec-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px; font-weight: 800; letter-spacing: 0.5px;
+            margin: 30px 0 16px; display: flex; align-items: center; gap: 8px; color: #fff;
+        }
+        .sec-title span { color: var(--pink); }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+        }
+        .card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 14px; overflow: hidden;
+            display: flex; flex-direction: column; transition: transform 0.2s, border-color 0.2s;
+        }
+        .card:hover { transform: translateY(-3px); border-color: rgba(232, 33, 124, 0.5); }
+        .card-img-box {
+            width: 100%; height: 190px; background: #fff;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .card-img-box img { max-width: 94%; max-height: 94%; object-fit: contain; }
+        .card-body { padding: 14px; display: flex; flex-direction: column; flex-grow: 1; }
+        .card-cat { font-size: 11px; font-weight: 700; color: var(--pink); text-transform: uppercase; letter-spacing: 1px; }
+        .card-name { font-size: 15px; font-weight: 700; margin: 6px 0 4px; line-height: 1.3; }
+        .card-desc { font-size: 12px; color: #34d399; margin-bottom: 10px; min-height: 16px; flex-grow: 1; }
+        .card-price-raw {
+            font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .card-price-raw span.tag {
+            font-size: 10px; background: rgba(16, 185, 129, 0.15); color: #34d399;
+            padding: 2px 8px; border-radius: 6px; font-weight: 600;
+        }
+        .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .btn-act {
+            background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border);
+            color: #fff; padding: 7px 4px; border-radius: 6px; font-size: 11px;
+            font-weight: 700; cursor: pointer; text-align: center; transition: 0.2s;
+        }
+        .btn-act:hover { background: rgba(255, 255, 255, 0.2); }
+        .btn-act.price-btn {
+            background: rgba(232, 33, 124, 0.15); border-color: rgba(232, 33, 124, 0.3); color: #ff65a3;
+        }
+        .btn-act.price-btn:hover { background: var(--pink); color: #fff; }
+        .btn-act.detail-btn {
+            grid-column: span 2; background: rgba(16, 185, 129, 0.12);
+            border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7;
+        }
+        .btn-act.detail-btn:hover { background: #10b981; color: #fff; }
+        #toast {
+            position: fixed; bottom: 24px; right: 24px;
+            background: #10b981; color: #fff;
+            padding: 12px 22px; border-radius: 8px;
+            font-weight: 700; font-size: 14px;
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+            display: none; z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="brand">
+                <h1>MAULLA • <span>CATÁLOGO WOWPOS</span></h1>
+                <p>31 Productos exactos (22 Individuales • 9 Botellas) • Fotos 100% JPG • Precios sin puntos</p>
+            </div>
+            <input type="text" id="search" class="search-input" placeholder="Buscar producto o detalle..." oninput="filter()">
+        </div>
+    </header>
+
+    <div class="tabs" id="tabsBox">
+        <button class="tab-btn active" onclick="setCat('ALL')">Todos (31)</button>
+        <button class="tab-btn" onclick="setCat('INDIVIDUALES')">01. INDIVIDUALES (22)</button>
+        <button class="tab-btn" onclick="setCat('BOTELLAS')">02. BOTELLAS (9)</button>
+    </div>
+
+    <div class="container" id="cardsBox"></div>
+    <div id="toast">Copiado al portapapeles</div>
+
+    <script>
+        const items = [{"num": "01", "categoria": "INDIVIDUALES", "subcarpeta": "01_INDIVIDUALES", "nombre": "Agua", "precio": 2000, "detalle": "", "foto": "01_INDIVIDUALES/01_Agua_2000.jpg"}, {"num": "02", "categoria": "INDIVIDUALES", "subcarpeta": "01_INDIVIDUALES", "nombre": "Bebida 220 cc", "precio": 2500, "detalle": "", "foto": "01_INDIVIDUALES/02_Bebida_220_cc_2500.jpg"}, {"num": "03", "categoria": "INDIVIDUALES", "subcarpeta": "01_INDIVIDUALES", "nombre": "Redbull 250cc", "precio": 3000, "detalle": "", "foto": "01_INDIVIDUALES/03_Redbull_250cc_3000.jpg"}, {"num": "04", "categoria": "INDIVIDUALES", "subcarpeta": "01_INDIVIDUALES", "nombre": "Vaso Bebida", "precio": 1500, "detalle": "", "foto": "01_INDIVIDUALES/04_Vaso_Bebida_1500.jpg"}, {"num": "05", "categoria": "INDIVIDUALES", "subcarpeta": "01_INDIVIDUALES", "nombre": "Gatorade 500cc", "precio": 3000, "detalle": "", "foto": "01_INDIVIDUALES/05_Gatorade_500cc_3000.jpg"}, {"num": "06", "categoria": "INDIVIDUALES", "subcarpeta": "01_INDIVIDUALES", "nombre": "Cerveza Sol 350cc", "precio": 3000, "detalle": "", "foto": "01_INDIVIDUALES/06_Cerveza_Sol_350cc_3000.jpg"}, {"num": "07", "categoria": "INDIVIDUALES", "subcarpeta": "01_INDIVIDUALES", "nombre": "Piscola", "precio": 6000, "detalle": "", "foto": "01_INDIVIDUALES/07_Piscola_6000.jpg"}, {"num": "08", "categoria": "INDIVIDUALES", "subcarpeta": "01_INDIVIDUALES", "nombre": "Piscola 2x", "precio": 10000, "detalle": "", "foto": "01_INDIVIDUALES/08_Piscola_2x_10000.jpg"}, {"num": "09", "categoria": "INDIVIDUALES", "subcarpeta": "01_INDIVIDUALES", "nombre": "Pisco + Redbull", "precio": 8000, "detalle": "", "foto": "01_INDIVIDUALES/09_Pisco_Redbull_8000.jpg"}, {"num": "10", "categoria": "INDIVIDUALES", "subcarpeta": "01_INDIVIDUALES", "nombre": "Whiscola (Red Label)", "precio": 7000, "detalle": "", "foto": "01_INDIVIDUALES/10_Whiscola_Red_Label_7000.jpg"}, {"num": "11", "categoria": "INDIVIDUALES", "subcarpeta": "01_INDIVIDUALES", "nombre": "Whiscola 2x (Red Label)", "precio": 12000, "detalle": "", "foto": "01_INDIVIDUALES/11_Whiscola_2x_Red_Label_12000.jpg"}, {"num": "12", "categoria": "INDIVIDUALES", "subcarpeta": "01_INDIVIDUALES", "nombre": "Whisky + Redbull (Red Label)", "precio": 9000, "detalle": "", "foto": "01_INDIVIDUALES/12_Whisky_Redbull_Red_Label_9000.jpg"}, {"num": "13", "categoria": "INDIVIDUALES", "subcarpeta": "01_INDIVIDUALES", "nombre": "Whiscola (Jack Daniels)", "precio": 8000, "detalle": "Los 4 sabores", "foto": "01_INDIVIDUALES/13_Whiscola_Jack_Daniels_8000.jpg"}, {"num": "14", "categoria": "INDIVIDUALES", "subcarpeta": "01_INDIVIDUALES", "nombre": "Whiscola x2 (Jack Daniels)", "precio": 15000, "detalle": "Los 4 sabores", "foto": "01_INDIVIDUALES/14_Whiscola_x2_Jack_Daniels_15000.jpg"}, {"num": "15", "categoria": "INDIVIDUALES", "subcarpeta": "01_INDIVIDUALES", "nombre": "Whisky + Redbull (Jack Daniels)", "precio": 10000, "detalle": "Los 4 sabores", "foto": "01_INDIVIDUALES/15_Whisky_Redbull_Jack_Daniels_10000.jpg"}, {"num": "16", "categoria": "INDIVIDUALES", "subcarpeta": "01_INDIVIDUALES", "nombre": "Tropical Gin", "precio": 8000, "detalle": "", "foto": "01_INDIVIDUALES/16_Tropical_Gin_8000.jpg"}, {"num": "17", "categoria": "INDIVIDUALES", "subcarpeta": "01_INDIVIDUALES", "nombre": "Tropical Gin 2x", "precio": 15000, "detalle": "", "foto": "01_INDIVIDUALES/17_Tropical_Gin_2x_15000.jpg"}, {"num": "18", "categoria": "INDIVIDUALES", "subcarpeta": "01_INDIVIDUALES", "nombre": "Gin + Bebida", "precio": 7000, "detalle": "", "foto": "01_INDIVIDUALES/18_Gin_Bebida_7000.jpg"}, {"num": "19", "categoria": "INDIVIDUALES", "subcarpeta": "01_INDIVIDUALES", "nombre": "Gin + Bebida 2x", "precio": 12000, "detalle": "", "foto": "01_INDIVIDUALES/19_Gin_Bebida_2x_12000.jpg"}, {"num": "20", "categoria": "INDIVIDUALES", "subcarpeta": "01_INDIVIDUALES", "nombre": "Shots Tequila", "precio": 2000, "detalle": "", "foto": "01_INDIVIDUALES/20_Shots_Tequila_2000.jpg"}, {"num": "21", "categoria": "INDIVIDUALES", "subcarpeta": "01_INDIVIDUALES", "nombre": "Shots Tequila 3x", "precio": 5000, "detalle": "", "foto": "01_INDIVIDUALES/21_Shots_Tequila_3x_5000.jpg"}, {"num": "22", "categoria": "INDIVIDUALES", "subcarpeta": "01_INDIVIDUALES", "nombre": "Vodka", "precio": 5000, "detalle": "", "foto": "01_INDIVIDUALES/22_Vodka_5000.jpg"}, {"num": "01", "categoria": "BOTELLAS", "subcarpeta": "02_BOTELLAS", "nombre": "Botella Pisco Apple", "precio": 60000, "detalle": "4 Bebidas y 1 Redbull", "foto": "02_BOTELLAS/01_Botella_Pisco_Apple_60000.jpg"}, {"num": "02", "categoria": "BOTELLAS", "subcarpeta": "02_BOTELLAS", "nombre": "Botella Buchanan´s 12 años", "precio": 100000, "detalle": "4 Bebidas y 2 Redbull", "foto": "02_BOTELLAS/02_Botella_Buchanans_12_anos_100000.jpg"}, {"num": "03", "categoria": "BOTELLAS", "subcarpeta": "02_BOTELLAS", "nombre": "Botella Buchanan´s Pineapple", "precio": 120000, "detalle": "4 Bebidas y 2 Redbull", "foto": "02_BOTELLAS/03_Botella_Buchanans_Pineapple_120000.jpg"}, {"num": "04", "categoria": "BOTELLAS", "subcarpeta": "02_BOTELLAS", "nombre": "Botella Chivas Regal 12 años", "precio": 100000, "detalle": "4 Bebidas y 2 Redbull", "foto": "02_BOTELLAS/04_Botella_Chivas_Regal_12_anos_100000.jpg"}, {"num": "05", "categoria": "BOTELLAS", "subcarpeta": "02_BOTELLAS", "nombre": "Botella Chivas Regal 18 años", "precio": 200000, "detalle": "4 Bebidas y 3 Redbull", "foto": "02_BOTELLAS/05_Botella_Chivas_Regal_18_anos_200000.jpg"}, {"num": "06", "categoria": "BOTELLAS", "subcarpeta": "02_BOTELLAS", "nombre": "Botella Jack Daniel´s Sabores", "precio": 100000, "detalle": "4 Bebidas y 2 Redbull", "foto": "02_BOTELLAS/06_Botella_Jack_Daniels_Sabores_100000.jpg"}, {"num": "07", "categoria": "BOTELLAS", "subcarpeta": "02_BOTELLAS", "nombre": "Botella Jack Daniel´s N°7", "precio": 100000, "detalle": "4 Bebidas y 2 Redbull", "foto": "02_BOTELLAS/07_Botella_Jack_Daniels_N7_100000.jpg"}, {"num": "08", "categoria": "BOTELLAS", "subcarpeta": "02_BOTELLAS", "nombre": "Johnnie Walker Black Label", "precio": 120000, "detalle": "4 Bebidas y 2 Redbull", "foto": "02_BOTELLAS/08_Johnnie_Walker_Black_Label_120000.jpg"}, {"num": "09", "categoria": "BOTELLAS", "subcarpeta": "02_BOTELLAS", "nombre": "Johnnie Walker Golden Label", "precio": 150000, "detalle": "4 Bebidas y 2 Redbull", "foto": "02_BOTELLAS/09_Johnnie_Walker_Golden_Label_150000.jpg"}];
+        const categories = ['INDIVIDUALES', 'BOTELLAS'];
+        let curCat = 'ALL';
+        let q = '';
+
+        function render() {
+            const box = document.getElementById('cardsBox');
+            const filtered = items.filter(i => {
+                const catOk = curCat === 'ALL' || i.categoria === curCat;
+                const searchOk = i.nombre.toLowerCase().includes(q.toLowerCase()) || i.detalle.toLowerCase().includes(q.toLowerCase());
+                return catOk && searchOk;
+            });
+
+            const targetCats = curCat === 'ALL' ? categories : [curCat];
+            let html = '';
+
+            targetCats.forEach(c => {
+                const sub = filtered.filter(x => x.categoria === c);
+                if (sub.length > 0) {
+                    const label = c === 'INDIVIDUALES' ? '01. INDIVIDUALES' : '02. BOTELLAS';
+                    html += `<h2 class="sec-title"><span>✦</span> ${label} (${sub.length})</h2><div class="grid">`;
+                    sub.forEach(it => {
+                        const safeName = it.nombre.replace(/'/g, "\\'");
+                        const safeDetail = it.detalle.replace(/'/g, "\\'");
+                        const detailBtn = it.detalle ? `<button class="btn-act detail-btn" onclick="copyText('${safeDetail}', 'Detalle copiado: ${safeDetail}')">Copiar Detalle: ${it.detalle}</button>` : '';
+                        html += `
+                        <div class="card">
+                            <div class="card-img-box">
+                                <img src="${it.foto}" alt="${it.nombre}" loading="lazy">
+                            </div>
+                            <div class="card-body">
+                                <div class="card-cat">${it.categoria} #${it.num}</div>
+                                <div class="card-name">${it.nombre}</div>
+                                <div class="card-desc">${it.detalle}</div>
+                                <div class="card-price-raw">
+                                    <span>${it.precio}</span>
+                                    <span class="tag">Sin Puntos</span>
+                                </div>
+                                <div class="btn-group">
+                                    <button class="btn-act" onclick="copyText('${safeName}', 'Nombre copiado: ${safeName}')">Copiar Nombre</button>
+                                    <button class="btn-act price-btn" onclick="copyText('${it.precio}', 'Precio copiado: ${it.precio}')">Copiar ${it.precio}</button>
+                                    ${detailBtn}
+                                </div>
+                            </div>
+                        </div>`;
+                    });
+                    html += `</div>`;
+                }
+            });
+
+            box.innerHTML = html || '<p style="text-align:center; padding: 40px; color:#888;">No se encontraron productos.</p>';
+        }
+
+        function setCat(c) {
+            curCat = c;
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                if (c === 'ALL') b.classList.toggle('active', b.textContent.startsWith('Todos'));
+                else b.classList.toggle('active', b.textContent.includes(c));
+            });
+            render();
+        }
+
+        function filter() {
+            q = document.getElementById('search').value;
+            render();
+        }
+
+        function copyText(val, msg) {
+            navigator.clipboard.writeText(val).then(() => {
+                const t = document.getElementById('toast');
+                t.textContent = msg || 'Copiado!';
+                t.style.display = 'block';
+                setTimeout(() => t.style.display = 'none', 1800);
+            });
+        }
+
+        render();
+    </script>
+</body>
+</html>
